@@ -4,296 +4,210 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Avinash Rathod, AI Engineer</title>
-<meta name="description" content="Avinash Rathod is an AI engineer in Bengaluru with 3 years of experience in healthcare software, enterprise SaaS, RAG systems and agentic workflows.">
+<meta name="description" content="Avinash Rathod is an AI engineer in Bengaluru building agentic workflows, RAG systems and LLM applications.">
 <meta property="og:title" content="Avinash Rathod, AI Engineer">
-<meta property="og:description" content="RAG systems, agentic workflows and the software around them.">
+<meta property="og:description" content="Agentic workflows, RAG systems and LLM applications.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://avinashrathod8.github.io/">
 <meta property="og:image" content="https://avinashrathod8.github.io/assets/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#06070c">
+<meta name="theme-color" content="#101010">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono&family=Geist:wght@400;500;600&family=Unbounded:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#experience">Skip to experience</a>
+<canvas id="net" aria-hidden="true"></canvas>
 <div class="progress" aria-hidden="true"><span id="progress"></span></div>
 
 <header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Avinash Rathod, home">AR</a>
-    <nav aria-label="Main">
-      <a class="wide" href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a class="wide" href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <button id="theme" type="button" aria-label="Switch between dark and light theme">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
-    </button>
-  </div>
+  <a class="brand" href="#top" aria-label="Avinash Rathod, home">AR</a>
+  <nav aria-label="Main">
+    <a class="wide" href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a class="wide" href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button id="theme" type="button" aria-label="Switch between dark and light theme">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+  </button>
 </header>
 
 <main id="top">
-  <section class="hero" id="hero">
-    <canvas id="tunnel" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <h1><span>Avinash</span> <span>Rathod</span></h1>
-      <p class="role">I build <span class="sr">RAG systems, AI agents and agentic workflows</span><span class="rotate" id="rotate" aria-hidden="true">RAG systems</span></p>
-      <p class="sub">AI engineer in Bengaluru with 3 years in industry. Now building healthcare enterprise software at <strong>WinWire</strong>, part of NTT DATA.</p>
+  <section class="hero wrap" id="hero">
+    <div>
+      <p class="now"><i></i>AI Engineer in Bengaluru, India</p>
+      <h1>Avinash Rathod</h1>
+      <p class="role"><span class="sr">I build agentic workflows, RAG systems and LLM applications</span><span aria-hidden="true">I build <span id="rotate">agentic workflows</span></span></p>
+      <p class="sub">Software Design Engineer at <strong>WinWire</strong>, part of NTT DATA. I turn business processes into AI that retrieves the right facts, calls the right tools and knows when to stop.</p>
       <div class="actions">
         <a class="btn solid" href="#experience">See my experience</a>
-        <a class="btn" href="#projects">Try my projects</a>
-      </div>
-      <p class="links">
-        <a href="https://github.com/AvinashRathod8">GitHub</a>
-        <a href="https://www.linkedin.com/in/avinash-rathod-71509720b/">LinkedIn</a>
-        <a href="mailto:aviravi08@gmail.com">Email</a>
-      </p>
-    </div>
-    <p class="hint">Move your cursor up or down to tilt the wing</p>
-  </section>
-
-  <section id="about" class="wrap about">
-    <img src="assets/avinash.jpg" width="400" height="400" alt="Avinash Rathod outdoors, wearing glasses and a blue polo shirt">
-    <div>
-      <h2>From aircraft structures to AI agents</h2>
-      <p>I trained as an aerospace engineer at RV College of Engineering and interned at Hindustan Aeronautics Limited. Then I found I liked building software even more.</p>
-      <p>I started out supporting a SaaS platform used by universities across the US, where I learned how software fails in production. That led to AI chatbots, then RAG systems and agentic workflows. Today I work on healthcare applications, where reliability and compliance come first.</p>
-    </div>
-    <dl class="stats">
-      <div><dt>years in industry</dt><dd data-count="3">3</dd></div>
-      <div><dt>AI apps built</dt><dd data-count="5">5</dd></div>
-      <div><dt>clouds in my projects: AWS, Azure and Google Cloud</dt><dd data-count="3">3</dd></div>
-      <div><dt>awards for my work</dt><dd data-count="2">2</dd></div>
-    </dl>
-  </section>
-
-  <section id="experience" class="experience">
-    <div class="wrap">
-      <h2>Experience</h2>
-      <p class="intro">Three years, from keeping a live platform running to building the AI that automates the work.</p>
-
-      <div class="timeline" id="timeline">
-        <div class="rail" aria-hidden="true"><span id="rail"></span></div>
-
-        <article class="job now">
-          <header>
-            <p class="when">Jan 2026 to now</p>
-            <h3>Software Design Engineer</h3>
-            <p class="org">WinWire Technologies</p>
-            <p class="place">Bengaluru, India</p>
-          </header>
-          <div class="card">
-            <p class="context">WinWire is part of NTT DATA. I work on enterprise applications for healthcare, a regulated field where downtime and mistakes are costly.</p>
-            <ul>
-              <li>Develop and support <b>healthcare enterprise applications</b>, with a focus on scalability, performance and reliability.</li>
-              <li>Design and build technical solutions with product managers and business stakeholders, including <b>automation that improves workflows</b>.</li>
-              <li>Investigate and fix <b>production incidents</b>, workflow failures and defects, keeping downtime and customer impact low.</li>
-              <li>Perform <b>root cause analysis</b> on critical issues, drive fixes with other engineering teams, and clear performance bottlenecks.</li>
-              <li>Support releases through validation testing and <b>post-deployment monitoring</b>.</li>
-            </ul>
-            <p class="tags"><span>Healthcare</span><span>Enterprise apps</span><span>Root cause analysis</span><span>Release support</span><span>Compliance</span></p>
-          </div>
-        </article>
-
-        <article class="job">
-          <header>
-            <p class="when">Dec 2025 to Jan 2026</p>
-            <h3>Agentic Workflow Engineer</h3>
-            <p class="org">HigherEd BPO</p>
-            <p class="place">Bengaluru, India</p>
-          </header>
-          <div class="card">
-            <p class="context">I moved into a dedicated AI role, turning repetitive business processes into workflows that LLMs could run.</p>
-            <ul>
-              <li>Designed and built <b>agentic workflows in Dify</b> that automate multi-step business processes.</li>
-              <li>Built <b>RAG systems</b> that made automated knowledge retrieval more accurate and relevant.</li>
-              <li>Connected separate systems through <b>APIs and LLM-driven logic</b>, automating work end to end.</li>
-              <li>Developed <b>conversational AI</b> that cut down manual, repetitive work.</li>
-              <li>Turned stakeholder requirements into scalable, production-ready AI workflows.</li>
-            </ul>
-            <p class="tags"><span>Dify</span><span>RAG</span><span>LLM workflows</span><span>API integration</span><span>Conversational AI</span></p>
-          </div>
-        </article>
-
-        <article class="job">
-          <header>
-            <p class="when">Dec 2023 to Nov 2025</p>
-            <h3>Product Solution Engineer</h3>
-            <p class="org">HigherEd BPO</p>
-            <p class="place">Client: Ready Education, CampusGroups</p>
-          </header>
-          <div class="card">
-            <p class="context">CampusGroups is an enterprise SaaS platform for universities. I was the engineer between US institutions and the product when something broke or had to connect.</p>
-            <ul>
-              <li>Rolled out <b>AI chatbots that reduced support ticket volume</b> and improved response times. This is where my RAG and agent work began.</li>
-              <li>Diagnosed and fixed <b>REST API integrations</b>, <b>SSO with SAML and OAuth</b>, sign-in failures and third-party errors.</li>
-              <li>Managed production issues, escalations and platform upgrades end to end, with <b>preventive fixes that reduced repeat incidents</b>.</li>
-              <li>Debugged and confirmed fixes with <b>SQL, Python scripts</b>, application logs, monitoring tools and Postman.</li>
-              <li>Worked with Product, Engineering and Customer Success to make the platform more stable.</li>
-              <li>Wrote technical documentation, SOPs and knowledge base articles for customers and internal teams.</li>
-            </ul>
-            <p class="award">Star Performer Award, April 2025. Shining Star Award, within my first six months.</p>
-            <p class="tags"><span>SaaS</span><span>REST APIs</span><span>SAML</span><span>OAuth</span><span>SQL</span><span>Python</span><span>Postman</span><span>AI chatbots</span></p>
-          </div>
-        </article>
-
-        <article class="job">
-          <header>
-            <p class="when">Sep to Nov 2022</p>
-            <h3>Intern</h3>
-            <p class="org">Hindustan Aeronautics Limited</p>
-            <p class="place">Bengaluru, India</p>
-          </header>
-          <div class="card">
-            <p class="context">A three-month internship at India's state-owned aircraft maker during my aerospace engineering degree.</p>
-            <p class="tags"><span>Aerospace</span><span>Engineering</span></p>
-          </div>
-        </article>
+        <a class="btn" href="mailto:aviravi08@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/avinash-rathod-71509720b/">LinkedIn</a>
+        <a class="btn" href="https://github.com/AvinashRathod8">GitHub</a>
       </div>
     </div>
+    <canvas id="agent3d" role="img" aria-label="A rotating network with an LLM at the centre, exchanging signals with retrieval, tools, memory, APIs, planning and guardrails."></canvas>
   </section>
 
-  <section id="projects" class="wrap">
-    <h2>Projects you can try</h2>
-    <p class="intro">These demos run the same decision logic as the code on my GitHub.</p>
-
-    <article class="panel agent">
-      <div class="ask">
-        <h3>IT Support Copilot</h3>
-        <p>An agentic RAG assistant for a fictional 3,000-person retailer. It trusts company documents first, uses the web only when they fall short, and says so when neither is good enough.</p>
-        <p class="pick" id="pick">Pick a question</p>
-        <div class="asks" id="asks" role="group" aria-labelledby="pick">
-          <button type="button" data-run="vpn" aria-pressed="true">How do I connect to the VPN from home?</button>
-          <button type="button" data-run="teams" aria-pressed="false">Any guidance on the latest Teams outage?</button>
-          <button type="button" data-run="toast" aria-pressed="false">Why does the 3rd floor printer smell of toast?</button>
-          <button type="button" data-run="thanks" aria-pressed="false">Thanks, that worked!</button>
-        </div>
-        <p class="tags"><span>LangGraph</span><span>FastAPI</span><span>Pinecone</span><span>Tavily</span><span>OpenAI</span><span>Docker</span></p>
-        <a class="more" href="https://github.com/AvinashRathod8/Enterprise-IT-Support-Agentic-RAG-Copilot">View the code<span class="sr"> for IT Support Copilot</span></a>
-      </div>
-      <svg id="graph" viewBox="-1 4 442 488" role="img" aria-label="Flow chart of the agent: route the question, search company documents, grade the evidence, fall back to the web, rewrite the query once, and decline if nothing is good enough."></svg>
-      <div class="log">
-        <p class="status" id="status" aria-live="polite"></p>
-        <ol class="trace" id="trace"></ol>
-        <p class="note">A replay with scripted grades. It doesn't call a live model.</p>
-      </div>
-    </article>
-
-    <article class="panel trial">
+  <section id="about" class="wrap">
+    <h2>I build AI that gets real work done</h2>
+    <div class="about">
       <div>
-        <h3>TrialMatch AI</h3>
-        <p>Describe a health situation in plain words and get clinical trials that are recruiting now, with the reasons each one may or may not fit.</p>
-        <p>The model's score is never used as is. Plain Python rules hold it to the evidence. Change the answers and watch the score move.</p>
-        <p class="tags"><span>Python</span><span>OpenAI</span><span>ClinicalTrials.gov API</span><span>Streamlit</span></p>
-        <a class="more" href="https://github.com/AvinashRathod8/trialmatch">View the code<span class="sr"> for TrialMatch AI</span></a>
+        <p>I'm an AI engineer with 3 years of experience across agentic workflows, RAG, conversational AI and API integration. I've rolled out AI chatbots that cut support tickets and built multi-step agent workflows in Dify. My own projects use LangGraph, MCP and the OpenAI Agents SDK.</p>
+        <p>I've also spent years close to production, fixing integrations, sign-in failures and live incidents. So I build agents that check their evidence, retry within limits and say when they don't know.</p>
+        <p class="me"><img src="assets/avinash.jpg" width="56" height="56" alt="Avinash Rathod">Graduate of RV College of Engineering, Bengaluru</p>
       </div>
-      <form class="match" id="match" onsubmit="return false">
-        <p class="pick">Made-up patient: “My dad is 72 and has Parkinson's”</p>
-        <div id="criteria"></div>
-        <label class="check"><input type="checkbox" id="cited" checked> The model cites a patient fact for each failure</label>
-        <label class="range" for="raw">Model's own score <output id="rawOut" for="raw">88%</output></label>
-        <input type="range" id="raw" min="0" max="100" value="88">
-        <div class="verdict" aria-live="polite">
-          <p class="score" id="score">60%</p>
-          <div class="bar" aria-hidden="true"><span id="fill"></span><i id="mark"></i></div>
-          <p id="why"></p>
-        </div>
-      </form>
-    </article>
+      <dl class="stats">
+        <div class="card"><dt>years of experience</dt><dd data-count="3">3</dd></div>
+        <div class="card"><dt>AI apps built</dt><dd data-count="5">5</dd></div>
+        <div class="card"><dt>clouds: AWS, Azure, Google</dt><dd data-count="3">3</dd></div>
+        <div class="card"><dt>performance awards</dt><dd data-count="2">2</dd></div>
+      </dl>
+    </div>
+  </section>
 
-    <div class="grid">
-      <article class="panel">
-        <h3>Cybersecurity Analyzer</h3>
-        <p>Upload a Python file. An agent runs a Semgrep scan over MCP, looks for what the scanner missed, and ranks every issue by CVSS score with a suggested fix.</p>
-        <div class="finding">
-          <p>Sample run: <b>5 issues found</b>, 4 by Semgrep and 1 more by the agent</p>
-          <code>return str(eval(expr))</code>
-          <p class="hot">Critical, CVSS 9</p>
-        </div>
-        <p class="tags"><span>OpenAI Agents SDK</span><span>MCP</span><span>Semgrep</span><span>Next.js</span><span>Terraform</span><span>Azure</span><span>Google Cloud</span></p>
-        <a class="more" href="https://github.com/AvinashRathod8/cybersecurity-analyzer">View the code<span class="sr"> for Cybersecurity Analyzer</span></a>
+  <section id="experience" class="wrap">
+    <h2>Experience</h2>
+    <div class="timeline" id="timeline">
+      <div class="rail" aria-hidden="true"><span id="rail"></span></div>
+
+      <article class="job card">
+        <header>
+          <h3>Software Design Engineer</h3>
+          <p><b>WinWire</b><time>Jan 2026 – Present</time></p>
+        </header>
+        <p class="context">Automation and enterprise applications for healthcare, at a company that's part of NTT DATA.</p>
+        <ul>
+          <li>Design and build <b>automation-driven workflow improvements</b> with product managers and business stakeholders.</li>
+          <li>Trace <b>workflow failures</b> and production incidents to their root cause, and drive the fix across engineering teams.</li>
+          <li>Improve <b>scalability, performance and reliability</b> in a regulated setting, where every solution has to meet compliance rules.</li>
+          <li>Validate releases and <b>monitor them after deployment</b>, keeping downtime and customer impact low.</li>
+          <li>Outside work, build agents and RAG apps with <b>LangGraph, MCP and the OpenAI Agents SDK</b>, shown in the projects below.</li>
+        </ul>
+        <p class="tags"><span>Workflow automation</span><span>Healthcare</span><span>Reliability</span><span>Root cause analysis</span><span>Compliance</span></p>
       </article>
 
-      <article class="panel">
-        <h3>Digital Twin</h3>
-        <p>A chat version of me that answers questions about my career and remembers the conversation. It is serverless and defined in Terraform.</p>
-        <ol class="path">
-          <li><b>API Gateway</b> receives the message</li>
-          <li><b>Lambda</b> loads the chat so far from S3</li>
-          <li><b>Bedrock</b> writes the reply</li>
-          <li><b>S3</b> stores both sides for next time</li>
-        </ol>
-        <p class="tags"><span>AWS Lambda</span><span>Bedrock</span><span>S3</span><span>CloudFront</span><span>FastAPI</span><span>Next.js</span></p>
-        <a class="more" href="https://github.com/AvinashRathod8/twin">View the code<span class="sr"> for Digital Twin</span></a>
+      <article class="job card">
+        <header>
+          <h3>Agentic Workflow Engineer</h3>
+          <p><b>HigherEd BPO</b><time>Dec 2025 – Jan 2026</time></p>
+        </header>
+        <p class="context">A dedicated AI role: turning repetitive, multi-step business processes into workflows that LLMs can run.</p>
+        <ul>
+          <li>Designed and built <b>agentic workflows in Dify</b> that automate business processes from start to finish.</li>
+          <li>Built <b>RAG systems</b> that made automated knowledge retrieval more accurate and relevant.</li>
+          <li>Gave workflows real reach by <b>integrating APIs and external services</b> through LLM-driven logic.</li>
+          <li>Developed <b>conversational AI</b> that reduced manual, repetitive work.</li>
+          <li>Translated stakeholder requirements into <b>scalable, production-ready AI workflows</b>.</li>
+        </ul>
+        <p class="tags"><span>Agentic AI</span><span>Dify</span><span>RAG</span><span>LLM workflows</span><span>Prompt design</span><span>API integration</span></p>
       </article>
 
-      <article class="panel">
-        <h3>MediNotes Pro</h3>
-        <p>Turns a doctor's visit notes into a summary for the record, next steps, and a patient-friendly email. Replies stream in live, and users must sign in.</p>
-        <p class="tags"><span>Next.js</span><span>FastAPI</span><span>Clerk</span><span>OpenAI</span><span>Docker</span></p>
-        <p class="note">The code for this one is private.</p>
-      </article>
-
-      <article class="panel">
-        <h3>2048</h3>
-        <p>The sliding number puzzle in plain JavaScript. One of my first projects, from 2023, and still playable.</p>
-        <p class="tags"><span>JavaScript</span><span>HTML</span><span>CSS</span></p>
-        <a class="more" href="https://avinashrathod8.github.io/2048-Game-Project/">Play it<span class="sr">: 2048</span></a>
+      <article class="job card">
+        <header>
+          <h3>Product Solution Engineer</h3>
+          <p><b>HigherEd BPO</b><time>Dec 2023 – Nov 2025</time></p>
+        </header>
+        <p class="context">Support automation and integrations for CampusGroups, Ready Education's SaaS platform for universities across the US. My AI work started here.</p>
+        <ul>
+          <li>Implemented <b>AI chatbots that reduced support ticket volume</b> and improved response times, the groundwork for my later agent and RAG work.</li>
+          <li>Diagnosed and fixed <b>REST API integrations</b>, SAML and OAuth sign-in, and third-party errors.</li>
+          <li>Ran root cause analysis and <b>preventive fixes that reduced recurring incidents</b>.</li>
+          <li>Debugged and validated fixes with <b>Python scripts, SQL</b>, application logs and Postman.</li>
+          <li>Wrote the technical docs, SOPs and <b>knowledge base articles</b> that customers and internal teams relied on.</li>
+        </ul>
+        <p class="award">Star Performer Award, April 2025, and Shining Star Award within my first six months</p>
+        <p class="tags"><span>AI chatbots</span><span>Support automation</span><span>REST APIs</span><span>Python</span><span>SQL</span><span>SAML and OAuth</span></p>
       </article>
     </div>
   </section>
 
   <section id="skills" class="wrap">
     <h2>Skills</h2>
-    <p class="used" id="used" aria-live="polite">Pick a skill to see where I've used it.</p>
-    <div class="skills" id="skillset"></div>
+    <p class="intro" id="used" aria-live="polite">Pick a skill to see where I've used it.</p>
+    <div class="three" id="skillset"></div>
   </section>
 
-  <section class="wrap creds" aria-label="Education and certificates">
-    <div>
-      <h2>Education</h2>
-      <h3>B.E. in Aerospace Engineering</h3>
-      <p>RV College of Engineering, Bengaluru</p>
-      <p class="soft">2019 to 2023, CGPA 7.70</p>
-      <h3>Pre-university</h3>
-      <p>Sri Vidyaniketan PU College</p>
-      <p class="soft">2018 to 2019, 87.5%</p>
+  <section id="projects" class="wrap">
+    <h2>Projects</h2>
+    <p class="intro">Agents, RAG and LLM apps I built.</p>
+    <div class="three">
+      <a class="card project" href="#demo">
+        <h3>IT Support Copilot</h3>
+        <p>Agentic RAG that trusts company documents first, falls back to the web when they're weak, and declines when neither is good enough.</p>
+        <p class="tags"><span>LangGraph</span><span>Pinecone</span><span>FastAPI</span><span>Docker</span></p>
+        <p class="go">Try the demo below</p>
+      </a>
+      <a class="card project" href="https://github.com/AvinashRathod8/trialmatch">
+        <h3>TrialMatch AI</h3>
+        <p>Finds recruiting clinical trials from a plain-language description. Code-level rules cap the LLM's score when the evidence is thin.</p>
+        <p class="tags"><span>OpenAI</span><span>Structured outputs</span><span>Streamlit</span></p>
+        <p class="go">View the code</p>
+      </a>
+      <a class="card project" href="https://github.com/AvinashRathod8/cybersecurity-analyzer">
+        <h3>Cybersecurity Analyzer</h3>
+        <p>An agent that scans Python code with Semgrep over MCP, adds what the scanner missed, and ranks every issue with a suggested fix.</p>
+        <p class="tags"><span>OpenAI Agents SDK</span><span>MCP</span><span>Terraform</span></p>
+        <p class="go">View the code</p>
+      </a>
+      <a class="card project" href="https://github.com/AvinashRathod8/twin">
+        <h3>Digital Twin</h3>
+        <p>A chat version of me with conversation memory, running serverless on AWS with Bedrock and defined in Terraform.</p>
+        <p class="tags"><span>AWS Bedrock</span><span>Lambda</span><span>S3</span><span>Next.js</span></p>
+        <p class="go">View the code</p>
+      </a>
+      <div class="card project">
+        <h3>MediNotes Pro</h3>
+        <p>Turns a doctor's visit notes into a summary, next steps and a patient-friendly email, streamed live behind a secure sign-in.</p>
+        <p class="tags"><span>OpenAI</span><span>FastAPI</span><span>Next.js</span><span>Clerk</span></p>
+        <p class="go off">Private code</p>
+      </div>
+      <a class="card project all" href="https://github.com/AvinashRathod8">
+        <h3>More on GitHub</h3>
+        <p>See the rest of my repositories and what I'm working on now.</p>
+        <p class="go">Open my profile</p>
+      </a>
     </div>
-    <div>
-      <h2>Certificates</h2>
-      <ul>
-        <li>Training in Artificial Intelligence</li>
-        <li>Data Structures and Algorithms in Python</li>
-        <li>Python Programming</li>
-        <li>Machine Learning Algorithms in Aerospace Engineering</li>
-        <li>Introduction to Aircraft Design</li>
-      </ul>
-      <p class="soft">I speak English, Hindi, Kannada and Telugu.</p>
+
+    <div class="card demo" id="demo">
+      <div>
+        <h3>Watch the IT Support Copilot decide</h3>
+        <p>Pick a question. The path follows the routing in my LangGraph code.</p>
+        <div class="asks" id="asks" role="group" aria-label="Choose a question">
+          <button type="button" data-run="vpn" aria-pressed="true">How do I connect to the VPN from home?</button>
+          <button type="button" data-run="teams" aria-pressed="false">Any guidance on the latest Teams outage?</button>
+          <button type="button" data-run="toast" aria-pressed="false">Why does the 3rd floor printer smell of toast?</button>
+          <button type="button" data-run="thanks" aria-pressed="false">Thanks, that worked!</button>
+        </div>
+        <p class="status" id="status" aria-live="polite"></p>
+        <p class="note">A replay with scripted grades. It doesn't call a live model.</p>
+        <a class="more" href="https://github.com/AvinashRathod8/Enterprise-IT-Support-Agentic-RAG-Copilot">View the code</a>
+      </div>
+      <svg id="graph" viewBox="-1 4 442 488" role="img" aria-label="Flow chart of the agent: route the question, search company documents, grade the evidence, fall back to the web, rewrite the query once, and decline if nothing is good enough."></svg>
+      <div class="log">
+        <p class="note">Agent trace</p>
+        <ol class="trace" id="trace"></ol>
+      </div>
     </div>
   </section>
 </main>
 
-<footer id="contact">
-  <div class="wrap">
-    <h2>Let's build something that holds up</h2>
-    <p>I'm open to AI engineering roles and good problems. Email is the best way to reach me.</p>
-    <div class="actions">
-      <a class="btn solid" href="mailto:aviravi08@gmail.com">aviravi08@gmail.com</a>
-      <button class="btn" id="copy" type="button">Copy email</button>
-    </div>
-    <p class="links">
-      <a href="https://github.com/AvinashRathod8">GitHub</a>
-      <a href="https://www.linkedin.com/in/avinash-rathod-71509720b/">LinkedIn</a>
-    </p>
-    <p class="soft end">© 2026 Avinash Rathod, Bengaluru, India</p>
+<footer id="contact" class="wrap">
+  <h2>Let's build an agent that <em>earns trust</em></h2>
+  <p>I'm open to AI engineering roles and interesting problems.</p>
+  <div class="actions">
+    <button class="btn solid" id="copy" type="button">Copy email</button>
+    <a class="btn" href="mailto:aviravi08@gmail.com">aviravi08@gmail.com</a>
+    <a class="btn" href="https://www.linkedin.com/in/avinash-rathod-71509720b/">LinkedIn</a>
+    <a class="btn" href="https://github.com/AvinashRathod8">GitHub</a>
   </div>
+  <p class="note">© 2026 Avinash Rathod, Bengaluru, India</p>
 </footer>
 <script src="script.js"></script>
 </body>
