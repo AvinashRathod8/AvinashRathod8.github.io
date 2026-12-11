@@ -6,8 +6,8 @@ A static site with no build step and no dependencies.
 |---|---|
 | `index.html` | All the text |
 | `style.css` | Colours (top of the file), type and layout |
-| `script.js` | Agent graph, TrialMatch score rules, wing simulation, theme switch |
-| `assets/` | Favicon |
+| `script.js` | Wind tunnel, agent graph, TrialMatch score rules, skills map, theme switch |
+| `assets/` | Photo, favicon and link preview image |
 
 ## Run it locally
 

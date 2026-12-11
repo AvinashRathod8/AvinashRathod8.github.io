@@ -163,129 +163,241 @@ $('#copy').addEventListener('click', async (e) => {
   update();
 }
 
-/* Wing: ideal flow around a Joukowski aerofoil, with circulation set by the Kutta condition */
+/* Skills: each one knows where it was used */
 {
-  const canvas = $('#wing');
+  const C = 'IT Support Copilot', T = 'TrialMatch AI', S = 'Cybersecurity Analyzer', D = 'Digital Twin', M = 'MediNotes Pro';
+  const H = 'HigherEd BPO', W = 'WinWire';
+  const groups = {
+    'AI and agents': { 'RAG': [H, C], 'LangGraph': [C], 'OpenAI Agents SDK': [S], 'MCP': [S], 'Dify': [H], 'Structured outputs': [C, T], 'Prompt design': [H, C, T, S, D, M], 'Conversational AI': [H, D] },
+    'Backend and data': { 'Python': [H, C, T, S, D, M], 'FastAPI': [C, S, D, M], 'REST APIs': [H, C, T], 'SQL': [H], 'PostgreSQL': [], 'MySQL': [], 'Pinecone': [C] },
+    'Cloud and delivery': { 'Docker': [C, S, M], 'Terraform': [S, D], 'AWS Lambda': [D], 'Amazon Bedrock': [D], 'Azure Container Apps': [S], 'Google Cloud Run': [S] },
+    'Web': { 'Next.js': [S, D, M], 'TypeScript': [S, D, M], 'JavaScript': [C, '2048'], 'HTML and CSS': [C, '2048'], 'Streamlit': [T] },
+    'Running it in production': { 'Root cause analysis': [W, H], 'Incident response': [W, H], 'SAML and OAuth': [H], 'Postman': [H], 'Log analysis': [H], 'Jira': [], 'Zendesk': [] },
+  };
+  const used = {};
+  $('#skillset').innerHTML = Object.entries(groups).map(([name, skills]) =>
+    `<div><h3>${name}</h3><div>${Object.entries(skills).map(([s, where]) => {
+      used[s] = where;
+      return `<button type="button" data-skill="${s}">${s}</button>`;
+    }).join('')}</div></div>`).join('');
+  const buttons = [...document.querySelectorAll('[data-skill]')];
+  const list = new Intl.ListFormat('en', { type: 'conjunction' });
+  const show = (b) => {
+    const where = used[b.dataset.skill];
+    $('#used').textContent = where.length ? `${b.dataset.skill}: ${list.format(where)}.` : `${b.dataset.skill}: part of my professional toolkit.`;
+    buttons.forEach((o) => {
+      o.classList.toggle('pick1', o === b);
+      o.classList.toggle('kin', o !== b && used[o.dataset.skill].some((p) => where.includes(p)));
+    });
+  };
+  buttons.forEach((b) => {
+    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(b); });
+    b.addEventListener('focus', () => show(b));
+    b.addEventListener('click', () => show(b));
+  });
+}
+
+/* Rotating role */
+if (!still.matches) {
+  const words = ['RAG systems', 'AI agents', 'agentic workflows', 'API integrations'];
+  const el = $('#rotate');
+  let i = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    el.classList.add('out');
+    setTimeout(() => {
+      i = (i + 1) % words.length;
+      el.textContent = words[i];
+      el.classList.remove('out');
+    }, 300);
+  }, 2800);
+}
+
+/* Scroll: progress bar, timeline rail, current section */
+{
+  const links = [...document.querySelectorAll('.nav nav a')];
+  const sections = links.map((a) => $(a.getAttribute('href')));
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const root = document.documentElement;
+    const max = root.scrollHeight - innerHeight;
+    $('#progress').style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+    const t = $('#timeline').getBoundingClientRect();
+    $('#rail').style.transform = `scaleY(${Math.min(1, Math.max(0, (innerHeight * 0.62 - t.top) / t.height))})`;
+    let on = -1;
+    sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) on = i; });
+    if (max - scrollY < 4) on = links.length - 1;
+    links.forEach((a, i) => (i === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
+}
+
+/* Reveal and count up, skipped for reduced motion */
+if (!still.matches) {
+  const reveal = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    reveal.unobserve(target);
+    target.classList.add('shown');
+    target.classList.remove('wait');
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.job .card, .panel, .about > *, .skills > div, .creds > div').forEach((el) => {
+    if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('wait'); reveal.observe(el); }
+  });
+
+  const count = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
+    if (!isIntersecting) return;
+    count.unobserve(target);
+    const end = +target.dataset.count, t0 = performance.now();
+    requestAnimationFrame(function tick(now) {
+      const k = Math.min(1, Math.max(0, now - t0) / 900);
+      target.textContent = Math.round(end * k);
+      if (k < 1) requestAnimationFrame(tick);
+    });
+  }), { threshold: 1 });
+  document.querySelectorAll('[data-count]').forEach((el) => count.observe(el));
+}
+
+/* Soft light that follows the cursor across cards */
+document.querySelectorAll('.card, .panel').forEach((el) => {
+  el.classList.add('lit');
+  el.style.position = 'relative';
+  el.addEventListener('pointermove', (e) => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    el.style.setProperty('--my', `${e.clientY - r.top}px`);
+  });
+});
+
+/* Wind tunnel: ideal flow around a Joukowski wing, with lift set by the Kutta condition.
+   Smoke is coloured by its speed: blue is slow, pink is fast. */
+{
+  const canvas = $('#tunnel');
   const ctx = canvas.getContext('2d');
-  const MX = -0.1, MY = 0.12;        // circle centre: sets thickness and camber
-  const R = Math.hypot(1 - MX, MY);
-  const BETA = Math.asin(MY / R);
-  const DT = 0.02, GAP = 0.9;        // time step, time between marker rows
-  let lines = [], foil = [], W = 0, H = 0, S = 1, clock = 0, last = 0, visible = false, raf = 0, longest = 1;
+  const MX = -0.1, MY = 0.12;                       // circle centre: thickness and camber
+  const R = Math.hypot(1 - MX, MY), BETA = Math.asin(MY / R);
+  const COLOURS = ['#2447c9', '#3563ee', '#4f86ff', '#7f83ff', '#9b6dff', '#c77bff', '#f08bff', '#ffc4f6'];
+  const STEP = 0.017;
+  let W = 0, H = 0, S = 1, CX = 0, CY = 0, dots = [], angle = 6, aim = null, raf = 0, visible = false, clock = 0;
+  let ca = 1, sa = 0, G = 0;
 
-  const toPlane = (x, y) => {        // z = zeta + 1/zeta
-    const d = x * x + y * y;
-    return [x + x / d, y - y / d];
+  const setAngle = (deg) => {
+    angle = deg;
+    const a = deg * Math.PI / 180;
+    ca = Math.cos(a); sa = Math.sin(a);
+    G = 2 * R * Math.sin(a + BETA);                 // circulation / 2 pi
   };
-  const fromPlane = (x, y) => {      // inverse, choosing the root outside the circle
-    const a = x * x - y * y - 4, b = 2 * x * y, m = Math.hypot(a, b);
-    let sx = Math.sqrt(Math.max(0, (m + a) / 2));
-    let sy = Math.sqrt(Math.max(0, (m - a) / 2)) * (b < 0 ? -1 : 1);
-    if (sx * x + sy * y < 0) { sx = -sx; sy = -sy; }
-    return [(x + sx) / 2, (y + sy) / 2];
+  // Velocity at a point in the wind frame, or null inside the wing
+  const flow = (X, Y) => {
+    const zx = X * ca - Y * sa, zy = Y * ca + X * sa;
+    const a = zx * zx - zy * zy - 4, b = 2 * zx * zy, m = Math.hypot(a, b);
+    const rx = Math.sqrt(Math.max(0, (m + a) / 2));
+    const ry = Math.sqrt(Math.max(0, (m - a) / 2)) * (b < 0 ? -1 : 1);
+    let x = (zx + rx) / 2, y = (zy + ry) / 2;       // two inverse points: keep the one further out
+    const x2 = (zx - rx) / 2, y2 = (zy - ry) / 2;
+    if (Math.hypot(x2 - MX, y2 - MY) > Math.hypot(x - MX, y - MY)) { x = x2; y = y2; }
+    const px = x - MX, py = y - MY, d = px * px + py * py;
+    if (d < R * R * 1.004) return null;
+    const ix = px / d, iy = -py / d;
+    const qx = (ix * ix - iy * iy) * R * R, qy = 2 * ix * iy * R * R;
+    const wx = ca - (ca * qx - sa * qy) - G * iy;
+    const wy = -sa - (ca * qy + sa * qx) + G * ix;
+    const e = x * x + y * y, e2 = e * e;
+    const dx = 1 - (x * x - y * y) / e2, dy = 2 * x * y / e2;
+    const k = Math.max(dx * dx + dy * dy, 0.05);
+    const re = (wx * dx + wy * dy) / k, im = -(wy * dx - wx * dy) / k;
+    return [re * ca + im * sa, im * ca - re * sa];
   };
 
-  const build = () => {
-    const deg = +$('#aoa').value;
-    const al = deg * Math.PI / 180, ca = Math.cos(al), sa = Math.sin(al);
-    const G = 2 * R * Math.sin(al + BETA);   // circulation / 2 pi
-    const screen = ([zx, zy]) => {           // rotate so the wind stays level and the wing tilts
-      const x = zx * ca + zy * sa, y = zy * ca - zx * sa;
-      return [W / 2 + x * S, H / 2 - y * S];
-    };
-    const velocity = (x, y) => {
-      const px = x - MX, py = y - MY, d = px * px + py * py;
-      const ix = px / d, iy = -py / d;       // 1 / (zeta - centre)
-      const qx = (ix * ix - iy * iy) * R * R, qy = 2 * ix * iy * R * R;
-      const wx = ca - (ca * qx - sa * qy) - G * iy;
-      const wy = -sa - (ca * qy + sa * qx) + G * ix;
-      const e = x * x + y * y, e2 = e * e;   // dz/dzeta = 1 - 1/zeta^2
-      const zx = 1 - (x * x - y * y) / e2, zy = 2 * x * y / e2;
-      const k = Math.max(zx * zx + zy * zy, 0.02);
-      return [wx / k, -wy / k];
-    };
-    const reach = W / 2 / S + 0.4;
-    const rows = Math.max(13, Math.round(H / 21));
-    lines = [];
-    for (let i = 0; i < rows; i++) {
-      const y0 = ((i + 0.5) / rows - 0.5) * (H / S) * 1.25;
-      let [x, y] = fromPlane(-reach * ca - y0 * sa, -reach * sa + y0 * ca);
-      const pts = [];
-      for (let n = 0; n < 1600; n++) {
-        const p = screen(toPlane(x, y));
-        pts.push(p);
-        if (p[0] > W + 20) break;
-        const [ux, uy] = velocity(x, y);
-        const [vx, vy] = velocity(x + ux * DT / 2, y + uy * DT / 2);
-        x += vx * DT;
-        y += vy * DT;
-        const px = x - MX, py = y - MY, r = Math.hypot(px, py), edge = R * 1.002;
-        if (r < edge) { x = MX + px / r * edge; y = MY + py / r * edge; }
-      }
-      lines.push(pts);
+  const left = () => -CX / S - 0.2;
+  const drop = (d, anywhere) => {
+    d.x = anywhere ? left() + Math.random() * (W / S + 0.4) : left() - Math.random() * 0.4;
+    d.y = (CY - Math.random() * H * 1.3 + H * 0.15) / S;
+  };
+
+  const tick = () => {
+    ctx.globalCompositeOperation = 'destination-out';  // fade old smoke
+    ctx.fillStyle = 'rgba(0,0,0,.055)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'source-over';
+    const paths = COLOURS.map(() => new Path2D());
+    for (const d of dots) {
+      const v = flow(d.x, d.y);
+      if (!v || d.x * S + CX > W + 10) { drop(d, false); continue; }
+      const speed = Math.hypot(v[0], v[1]), limit = speed > 3 ? 3 / speed : 1;
+      const nx = d.x + v[0] * limit * STEP, ny = d.y + v[1] * limit * STEP;
+      const p = paths[Math.min(COLOURS.length - 1, Math.max(0, Math.floor((speed - 0.55) * 7)))];
+      p.moveTo(CX + d.x * S, CY - d.y * S);
+      p.lineTo(CX + nx * S, CY - ny * S);
+      d.x = nx; d.y = ny;
     }
-    longest = Math.max(...lines.map((l) => l.length)) * DT;
-    foil = [];
-    let min = 9, max = -9;
-    for (let t = 0; t <= 200; t++) {
-      const a = t / 100 * Math.PI;
-      const z = toPlane(MX + R * Math.cos(a), MY + R * Math.sin(a));
-      min = Math.min(min, z[0]);
-      max = Math.max(max, z[0]);
-      foil.push(screen(z));
-    }
-    $('#aoaOut').textContent = `${deg}°`.replace('-', '−');
-    $('#cl').textContent = (4 * Math.PI * G / (max - min)).toFixed(2).replace('-', '−');
+    ctx.lineWidth = 1.5;
+    paths.forEach((p, i) => { ctx.strokeStyle = COLOURS[i]; ctx.stroke(p); });
   };
 
-  const trace = (pts) => {
+  const wing = () => {
     ctx.beginPath();
-    pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
-  };
-  const draw = () => {
-    ctx.clearRect(0, 0, W, H);
-    ctx.strokeStyle = 'rgba(20,33,31,.32)';
-    ctx.lineWidth = 1;
-    for (const l of lines) { trace(l); ctx.stroke(); }
-    ctx.fillStyle = '#9c2c07';
-    for (const l of lines) {
-      for (let t = clock % GAP; t < longest; t += GAP) {
-        const i = Math.floor(t / DT), f = t / DT - i, a = l[i], b = l[i + 1];
-        if (!b) break;
-        ctx.beginPath();
-        ctx.arc(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, 2.6, 0, 7);
-        ctx.fill();
-      }
+    for (let i = 0; i <= 160; i++) {
+      const t = i / 80 * Math.PI;
+      const x = MX + R * Math.cos(t), y = MY + R * Math.sin(t), d = x * x + y * y;
+      const zx = x + x / d, zy = y - y / d;
+      ctx.lineTo(CX + (zx * ca + zy * sa) * S, CY - (zy * ca - zx * sa) * S);
     }
-    ctx.fillStyle = '#14211f';
-    trace(foil);
+    ctx.closePath();
+    const g = ctx.createLinearGradient(0, CY - S * 0.6, 0, CY + S * 0.35);
+    g.addColorStop(0, '#39415f');
+    g.addColorStop(0.5, '#141827');
+    g.addColorStop(1, '#080a12');
+    ctx.fillStyle = g;
     ctx.fill();
+    ctx.strokeStyle = 'rgba(190,205,255,.75)';
+    ctx.lineWidth = 1.25;
+    ctx.stroke();
   };
-  const frame = (now) => {
-    clock += Math.min(0.05, Math.max(0, now - last) / 1000) * 0.9;
-    last = now;
-    draw();
-    raf = visible && !still.matches ? requestAnimationFrame(frame) : 0;
+
+  const frame = () => {
+    clock += 1 / 60;
+    const goal = aim ?? 5 + 5 * Math.sin(clock * 0.5);
+    setAngle(angle + (goal - angle) * 0.045);
+    tick();
+    wing();
+    raf = visible ? requestAnimationFrame(frame) : 0;
   };
+
   const resize = new ResizeObserver(() => {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (w === W && Math.abs(h - H) < 80) return;    // ignore mobile address bar changes
     const dpr = Math.min(2, devicePixelRatio || 1);
-    W = canvas.clientWidth;
-    H = canvas.clientHeight;
+    W = w; H = h;
     canvas.width = W * dpr;
     canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    S = Math.min(W / 5.4, H / 2.7);
-    build();
-    draw();
+    const narrow = W <= 820;
+    S = narrow ? Math.min(W * 0.19, 120) : Math.min(W * 0.1, 170);
+    CX = W * (narrow ? 0.5 : 0.7);
+    CY = H * (narrow ? 0.84 : 0.5);
+    dots = Array.from({ length: Math.min(1300, Math.round(W * H / 1000)) }, () => ({}));
+    dots.forEach((d) => drop(d, true));
+    setAngle(angle);
+    for (let i = 0; i < 90; i++) tick();            // start with smoke already in the tunnel
+    wing();
   });
   resize.observe(canvas);
-  const seen = new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
-    if (visible && !raf && !still.matches) {
-      last = performance.now();
-      raf = requestAnimationFrame(frame);
-    }
-  });
-  seen.observe(canvas);
-  $('#aoa').addEventListener('input', () => { build(); draw(); });
+
+  if (!still.matches) {
+    $('#hero').addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = canvas.getBoundingClientRect();
+      aim = 14 - 20 * (e.clientY - r.top) / r.height;
+    });
+    $('#hero').addEventListener('pointerleave', () => { aim = null; });
+    const seen = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !raf) raf = requestAnimationFrame(frame);
+    });
+    seen.observe(canvas);
+  }
 }
