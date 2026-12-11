@@ -6,7 +6,7 @@ A static site with no build step and no dependencies.
 |---|---|
 | `index.html` | All the text |
 | `style.css` | Colours (top of the file), type and layout |
-| `script.js` | Wind tunnel, agent graph, TrialMatch score rules, skills map, theme switch |
+| `script.js` | 3D agent network, background network, agent demo, skills map, theme switch |
 | `assets/` | Photo, favicon and link preview image |
 
 ## Run it locally
@@ -17,10 +17,9 @@ python -m http.server 8080
 
 Then open http://localhost:8080.
 
-## Keep the demos true
+## Keep the demo true
 
 - The agent graph copies `build_graph()` in `Enterprise-IT-Support-Agentic-RAG-Copilot/app/rag/workflow.py`.
-- The score rules copy `_score_batch()` in `trialmatch/llm.py`.
 
 If that code changes, update `script.js` to match.
 
