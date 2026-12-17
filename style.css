@@ -142,6 +142,8 @@ a.project:hover { border-color: var(--accent); transform: translateY(-5px); box-
 .pico .ic { width: 23px; height: 23px; }
 .badge { position: absolute; top: 22px; right: 22px; padding: 3px 10px; border-radius: 10px; font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--on); background: var(--accent); }
 .featured { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 9%, var(--card)), var(--card) 55%); }
+.wide-card { grid-column: span 2; }
+.wide-card > p:first-of-type { max-width: 46em; }
 .project.all .pico { color: var(--on); background: rgb(0 0 0 / .1); border-color: rgb(0 0 0 / .15); }
 .project > p:first-of-type { color: var(--soft); margin: 12px 0 20px; }
 .project .tags { margin-top: auto; }
@@ -193,6 +195,7 @@ footer h2 + p { color: var(--soft); font-size: 1.15rem; margin-top: 20px; max-wi
 
 @media (max-width: 1020px) {
   .three { grid-template-columns: 1fr 1fr; }
+  .project.all { grid-column: auto; }
   .demo { grid-template-columns: 1fr 1.1fr; }
   .log { grid-column: 1 / -1; }
   .trace { min-height: 0; }
@@ -210,6 +213,7 @@ footer h2 + p { color: var(--soft); font-size: 1.15rem; margin-top: 20px; max-wi
 @media (max-width: 620px) {
   .nav .wide, .talk { display: none; }
   .three { grid-template-columns: minmax(0, 1fr); }
+  .wide-card { grid-column: auto; }
   .timeline { padding-left: 24px; }
   .rail { left: 5px; }
   .job::before { left: -26px; width: 14px; height: 14px; }

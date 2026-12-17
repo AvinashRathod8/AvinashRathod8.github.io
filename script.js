@@ -129,15 +129,15 @@ $('#copy').addEventListener('click', async (e) => {
 
 /* Skills: each one knows where it was used */
 {
-  const C = 'IT Support Copilot', T = 'TrialMatch AI', S = 'Cybersecurity Analyzer', D = 'Digital Twin', M = 'MediNotes Pro';
+  const C = 'IT Support Copilot', F = 'Clinical Trial Finder', T = 'TrialMatch AI', S = 'Cybersecurity Analyzer', D = 'Digital Twin', M = 'MediNotes Pro';
   const H = 'HigherEd BPO', W = 'WinWire';
   const groups = {
-    'Agentic AI': { 'LangGraph': [C], 'OpenAI Agents SDK': [S], 'MCP': [S], 'Dify': [H], 'Agentic workflows': [H, C, S], 'Tool calling': [S], 'Guardrails': [C, T] },
-    'LLMs and RAG': { 'RAG': [H, C], 'Prompt design': [H, C, T, S, D, M], 'Structured outputs': [C, T], 'Conversational AI': [H, D], 'OpenAI API': [C, T, S, M], 'Amazon Bedrock': [D], 'Pinecone': [C], 'Embeddings': [C] },
-    'Backend': { 'Python': [H, C, T, S, D, M], 'FastAPI': [C, S, D, M], 'REST APIs': [H, C, T, D], 'SQL': [H], 'PostgreSQL': [], 'MySQL': [], 'Streaming': [M] },
-    'Cloud and DevOps': { 'Docker': [C, S, M], 'Terraform': [S, D], 'AWS Lambda': [D], 'Azure Container Apps': [S], 'Google Cloud Run': [S] },
+    'Agentic AI': { 'LangGraph': [C, F], 'LangChain': [F], 'OpenAI Agents SDK': [S], 'MCP': [S], 'Dify': [H], 'Agentic workflows': [H, C, F, S], 'Tool calling': [S], 'Guardrails': [C, F, T] },
+    'LLMs and RAG': { 'RAG': [H, C], 'Prompt design': [H, C, F, T, S, D, M], 'Structured outputs': [C, F, T], 'Conversational AI': [H, F, D], 'OpenAI API': [C, T, S, M], 'Azure OpenAI': [F], 'Multilingual (Hindi, Kannada)': [F], 'Amazon Bedrock': [D], 'Pinecone': [C], 'Embeddings': [C] },
+    'Backend': { 'Python': [H, C, F, T, S, D, M], 'FastAPI': [C, F, S, D, M], 'REST APIs': [H, C, F, T, D], 'PDF generation': [F], 'SQL': [H], 'PostgreSQL': [], 'MySQL': [], 'Streaming': [F, M] },
+    'Cloud and DevOps': { 'Docker': [C, S, M], 'Terraform': [S, D], 'AWS Lambda': [D], 'Azure App Service': [F], 'Azure Container Apps': [S], 'Google Cloud Run': [S] },
     'Integration and reliability': { 'SAML and OAuth': [H], 'Workflow automation': [W, H], 'Root cause analysis': [W, H], 'Monitoring': [W, H], 'Postman': [H] },
-    'Web': { 'Next.js': [S, D, M], 'TypeScript': [S, D, M], 'JavaScript': [C], 'HTML and CSS': [C], 'Streamlit': [T] },
+    'Web': { 'Next.js': [F, S, D, M], 'TypeScript': [F, S, D, M], 'JavaScript': [C], 'HTML and CSS': [C], 'Streamlit': [T] },
   };
   const used = {};
   $('#skillset').innerHTML = Object.entries(groups).map(([name, skills]) =>
