@@ -25,7 +25,7 @@
 <div class="progress" aria-hidden="true"><span id="progress"></span></div>
 
 <header class="nav">
-  <a class="brand" href="#top" aria-label="Avinash Rathod, home">AR</a>
+  <a class="brand" href="#top" aria-label="Avinash Rathod, home"><span class="mark">AR</span><span class="wide">Avinash Rathod</span></a>
   <nav aria-label="Main">
     <a class="wide" href="#about">About</a>
     <a href="#experience">Experience</a>
@@ -33,6 +33,7 @@
     <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
   </nav>
+  <a class="btn solid small talk" href="#contact">Let's talk</a>
   <button id="theme" type="button" aria-label="Switch between dark and light theme">
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
   </button>
@@ -41,27 +42,33 @@
 <main id="top">
   <section class="hero wrap" id="hero">
     <div>
-      <p class="now"><i></i>AI Engineer in Bengaluru, India</p>
+      <div class="intro-row"><img class="avatar" src="assets/avinash.jpg" width="64" height="64" alt=""><div><p class="open"><i></i>Open to AI engineering roles</p><p class="now">AI Engineer · Bengaluru, India</p></div></div>
       <h1>Avinash Rathod</h1>
       <p class="role"><span class="sr">I build agentic workflows, RAG systems and LLM applications</span><span aria-hidden="true">I build <span id="rotate">agentic workflows</span></span></p>
       <p class="sub">Software Design Engineer at <strong>WinWire</strong>, part of NTT DATA. I turn business processes into AI that retrieves the right facts, calls the right tools and knows when to stop.</p>
       <div class="actions">
-        <a class="btn solid" href="#experience">See my experience</a>
-        <a class="btn" href="mailto:aviravi08@gmail.com">Email me</a>
-        <a class="btn" href="https://www.linkedin.com/in/avinash-rathod-71509720b/">LinkedIn</a>
-        <a class="btn" href="https://github.com/AvinashRathod8">GitHub</a>
+        <a class="btn solid" href="#projects">See my work <svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="mailto:aviravi08@gmail.com"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Email me</a>
+        <a class="btn icon" href="https://www.linkedin.com/in/avinash-rathod-71509720b/" aria-label="LinkedIn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+        <a class="btn icon" href="https://github.com/AvinashRathod8" aria-label="GitHub"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
       </div>
     </div>
     <canvas id="agent3d" role="img" aria-label="A rotating network with an LLM at the centre, exchanging signals with retrieval, tools, memory, APIs, planning and guardrails."></canvas>
   </section>
 
+  <div class="strip" aria-label="Tools I build with">
+    <p class="wrap label">Tools I build with</p>
+    <div class="marquee"><div class="track"><span>LangGraph</span><span>OpenAI Agents SDK</span><span>MCP</span><span>Dify</span><span>Pinecone</span><span>Amazon Bedrock</span><span>FastAPI</span><span>Python</span><span>Docker</span><span>Terraform</span><span>AWS Lambda</span><span>Azure Container Apps</span><span>Next.js</span><span>TypeScript</span></div><div class="track" aria-hidden="true"><span>LangGraph</span><span>OpenAI Agents SDK</span><span>MCP</span><span>Dify</span><span>Pinecone</span><span>Amazon Bedrock</span><span>FastAPI</span><span>Python</span><span>Docker</span><span>Terraform</span><span>AWS Lambda</span><span>Azure Container Apps</span><span>Next.js</span><span>TypeScript</span></div></div>
+  </div>
+
   <section id="about" class="wrap">
+    <p class="eyebrow"><span>01</span>About</p>
     <h2>I build AI that gets real work done</h2>
     <div class="about">
       <div>
         <p>I'm an AI engineer with 3 years of experience across agentic workflows, RAG, conversational AI and API integration. I've rolled out AI chatbots that cut support tickets and built multi-step agent workflows in Dify. My own projects use LangGraph, MCP and the OpenAI Agents SDK.</p>
         <p>I've also spent years close to production, fixing integrations, sign-in failures and live incidents. So I build agents that check their evidence, retry within limits and say when they don't know.</p>
-        <p class="me"><img src="assets/avinash.jpg" width="56" height="56" alt="Avinash Rathod">Graduate of RV College of Engineering, Bengaluru</p>
+        <p class="me"><img src="assets/avinash.jpg" width="92" height="92" alt="Avinash Rathod">Graduate of RV College of Engineering, Bengaluru</p>
       </div>
       <dl class="stats">
         <div class="card"><dt>years of experience</dt><dd data-count="3">3</dd></div>
@@ -73,13 +80,14 @@
   </section>
 
   <section id="experience" class="wrap">
+    <p class="eyebrow"><span>02</span>Experience</p>
     <h2>Experience</h2>
     <div class="timeline" id="timeline">
       <div class="rail" aria-hidden="true"><span id="rail"></span></div>
 
       <article class="job card">
         <header>
-          <h3>Software Design Engineer</h3>
+          <h3>Software Design Engineer <span class="pill">Current</span></h3>
           <p><b>WinWire</b><time>Jan 2026 – Present</time></p>
         </header>
         <p class="context">Automation and enterprise applications for healthcare, at a company that's part of NTT DATA.</p>
@@ -129,49 +137,58 @@
   </section>
 
   <section id="skills" class="wrap">
+    <p class="eyebrow"><span>03</span>Skills</p>
     <h2>Skills</h2>
     <p class="intro" id="used" aria-live="polite">Pick a skill to see where I've used it.</p>
     <div class="three" id="skillset"></div>
   </section>
 
   <section id="projects" class="wrap">
+    <p class="eyebrow"><span>04</span>Projects</p>
     <h2>Projects</h2>
     <p class="intro">Agents, RAG and LLM apps I built.</p>
     <div class="three">
-      <a class="card project" href="#demo">
+      <a class="card project featured" href="#demo">
+        <span class="badge">Featured</span>
+        <span class="pico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8M8 13h5"/></g></svg></span>
         <h3>IT Support Copilot</h3>
         <p>Agentic RAG that trusts company documents first, falls back to the web when they're weak, and declines when neither is good enough.</p>
         <p class="tags"><span>LangGraph</span><span>Pinecone</span><span>FastAPI</span><span>Docker</span></p>
-        <p class="go">Try the demo below</p>
+        <p class="go">Try the demo below <svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></p>
       </a>
       <a class="card project" href="https://github.com/AvinashRathod8/trialmatch">
+        <span class="pico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></g></svg></span>
         <h3>TrialMatch AI</h3>
         <p>Finds recruiting clinical trials from a plain-language description. Code-level rules cap the LLM's score when the evidence is thin.</p>
         <p class="tags"><span>OpenAI</span><span>Structured outputs</span><span>Streamlit</span></p>
-        <p class="go">View the code</p>
+        <p class="go">View the code <svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></p>
       </a>
       <a class="card project" href="https://github.com/AvinashRathod8/cybersecurity-analyzer">
+        <span class="pico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></g></svg></span>
         <h3>Cybersecurity Analyzer</h3>
         <p>An agent that scans Python code with Semgrep over MCP, adds what the scanner missed, and ranks every issue with a suggested fix.</p>
         <p class="tags"><span>OpenAI Agents SDK</span><span>MCP</span><span>Terraform</span></p>
-        <p class="go">View the code</p>
+        <p class="go">View the code <svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></p>
       </a>
       <a class="card project" href="https://github.com/AvinashRathod8/twin">
+        <span class="pico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 20c.6-3 2.6-5 5-5s4.4 2 5 5M11 20c.6-3 2.6-5 5-5s4.4 2 5 5"/></g></svg></span>
         <h3>Digital Twin</h3>
         <p>A chat version of me with conversation memory, running serverless on AWS with Bedrock and defined in Terraform.</p>
         <p class="tags"><span>AWS Bedrock</span><span>Lambda</span><span>S3</span><span>Next.js</span></p>
-        <p class="go">View the code</p>
+        <p class="go">View the code <svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></p>
       </a>
       <div class="card project">
+        <span class="pico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></g></svg></span>
         <h3>MediNotes Pro</h3>
         <p>Turns a doctor's visit notes into a summary, next steps and a patient-friendly email, streamed live behind a secure sign-in.</p>
         <p class="tags"><span>OpenAI</span><span>FastAPI</span><span>Next.js</span><span>Clerk</span></p>
         <p class="go off">Private code</p>
       </div>
       <a class="card project all" href="https://github.com/AvinashRathod8">
+        <span class="pico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></span>
         <h3>More on GitHub</h3>
         <p>See the rest of my repositories and what I'm working on now.</p>
-        <p class="go">Open my profile</p>
+        <p class="go">Open my profile <svg class="ic arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></p>
       </a>
     </div>
 
@@ -199,15 +216,21 @@
 </main>
 
 <footer id="contact" class="wrap">
-  <h2>Let's build an agent that <em>earns trust</em></h2>
-  <p>I'm open to AI engineering roles and interesting problems.</p>
-  <div class="actions">
-    <button class="btn solid" id="copy" type="button">Copy email</button>
-    <a class="btn" href="mailto:aviravi08@gmail.com">aviravi08@gmail.com</a>
-    <a class="btn" href="https://www.linkedin.com/in/avinash-rathod-71509720b/">LinkedIn</a>
-    <a class="btn" href="https://github.com/AvinashRathod8">GitHub</a>
+  <div class="cta">
+    <p class="eyebrow"><span>05</span>Contact</p>
+    <h2>Let's build an agent that <em>earns trust</em></h2>
+    <p>I'm open to AI engineering roles and interesting problems. The quickest way to reach me is email.</p>
+    <div class="actions">
+      <a class="btn solid" href="mailto:aviravi08@gmail.com"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>aviravi08@gmail.com</a>
+      <button class="btn" id="copy" type="button">Copy email</button>
+      <a class="btn" href="https://www.linkedin.com/in/avinash-rathod-71509720b/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
+      <a class="btn" href="https://github.com/AvinashRathod8"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+    </div>
   </div>
-  <p class="note">© 2026 Avinash Rathod, Bengaluru, India</p>
+  <div class="foot">
+    <p class="note">© 2026 Avinash Rathod · Bengaluru, India</p>
+    <a class="note top" href="#top">Back to top <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </div>
 </footer>
 <script src="script.js"></script>
 </body>
